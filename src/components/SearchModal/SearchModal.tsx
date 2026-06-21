@@ -4,6 +4,8 @@ import { useState } from 'react';
 import { Modal } from '@/components/ui';
 import { SearchForm } from './SearchForm';
 import { SearchResults } from './SearchResults';
+import { searchPokemon } from '@/lib/api/pokeapi';
+import { PokemonCardData } from '@/lib/api/types';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -22,9 +24,10 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   // const [results, setResults] = useState<Pokemon[]>([]);
   // const [error, setError] = useState<string | null>(null);
   //
+  const [results, setResults] = useState<PokemonCardData[]>([]);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSearch = async (keyword: string, region: string) => {
-    console.log('検索実行:', { keyword, region });
 
     setIsLoading(true);
     setHasSearched(true);
@@ -33,7 +36,12 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
     // 1. keyword と region を使って API を呼び出す
     // 2. 結果を results 状態に保存
     // 3. エラーがあれば error 状態に保存
-
+    try {
+      const results = await searchPokemon(keyword, Number(region))
+      setResults(results);
+    } catch (e){
+      setError("エラーが発生しました")
+    }
     // ダミーの遅延（検索処理のシミュレーション）
     await new Promise((resolve) => setTimeout(resolve, 500));
 
@@ -51,7 +59,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         <SearchForm onSearch={handleSearch} isLoading={isLoading} />
 
         <div className="border-t border-[var(--color-border)] pt-4">
-          <SearchResults hasSearched={hasSearched} />
+          <SearchResults hasSearched={hasSearched} isLoading={isLoading} results={results} />
         </div>
       </div>
     </Modal>

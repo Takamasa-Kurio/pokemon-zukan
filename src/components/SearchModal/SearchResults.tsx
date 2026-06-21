@@ -1,5 +1,8 @@
 'use client';
 
+
+import {PokemonCard} from '@/components/PokemonCard';
+import { PokemonCardData } from '@/lib/api/types';
 // ============================================================
 // TODO: Task 2 - 検索結果の表示を実装
 // ============================================================
@@ -27,9 +30,11 @@ interface SearchResultsProps {
   // TODO: 適切な型を定義
   // results: Pokemon[] のような型になる予定
   hasSearched: boolean;
+  isLoading: boolean;
+  results: PokemonCardData[];
 }
 
-export function SearchResults({ hasSearched }: SearchResultsProps) {
+export function SearchResults({ hasSearched, isLoading, results }: SearchResultsProps) {
   if (!hasSearched) {
     return (
       <div className="text-center py-8 text-[var(--color-text-secondary)]">
@@ -38,15 +43,33 @@ export function SearchResults({ hasSearched }: SearchResultsProps) {
     );
   }
 
-  // TODO: 実際の検索結果を表示する
-  // 現在はプレースホルダーのみ
-  return (
-    <div className="text-center py-8 text-[var(--color-text-secondary)]">
-      <p>検索機能は未実装です</p>
-      <p className="text-sm mt-2">
-        SearchForm.tsx と SearchResults.tsx を編集して<br />
-        検索機能を実装してください
-      </p>
-    </div>
-  );
+  if (isLoading) {
+    return (
+      <div className="flex justify-center my-20">
+        <div
+          className="w-10 h-10 rounded-full border-4 border-blue-500 animate-spin"
+          style={{ borderTopColor: 'transparent' }}
+        />
+      </div>
+    );
+  }
+
+  if (results.length === 0) {
+    return (
+      <div className="text-center py-8 text-[var(--color-text-secondary)]">
+        <p>見つかりませんでした。</p>
+      </div>
+    );
+  } else {
+    return (
+      <div>
+        <p className="text-center text-[var(--color-text-secondary)]">
+          {results.length}件見つかりました。
+        </p>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {results.map((pokemon) => <PokemonCard  key={pokemon.id} pokemon={pokemon} />)}
+        </div>
+      </div>
+    )
+  };
 }

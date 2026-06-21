@@ -459,11 +459,6 @@ function SearchForm({ onSearch, isLoading }) {
     const handleSubmit = (e)=>{
         e.preventDefault();
         onSearch(keyword, region);
-        console.log(keyword, Number(region));
-    //searchPokemon(keyword, )
-    //console.log(REGIONS.find(japaneseName === region));
-    // const regionId = REGIONS.find(japaneseName = region).id;
-    // const results = searchPokemon(keyword, regionId);
     };
     const regionOptions = [
         {
@@ -486,7 +481,7 @@ function SearchForm({ onSearch, isLoading }) {
                 onChange: (e)=>setKeyword(e.target.value)
             }, void 0, false, {
                 fileName: "[project]/src/components/SearchModal/SearchForm.tsx",
-                lineNumber: 60,
+                lineNumber: 54,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Select$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Select"], {
@@ -496,7 +491,7 @@ function SearchForm({ onSearch, isLoading }) {
                 options: regionOptions
             }, void 0, false, {
                 fileName: "[project]/src/components/SearchModal/SearchForm.tsx",
-                lineNumber: 67,
+                lineNumber: 61,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Button$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Button"], {
@@ -506,13 +501,13 @@ function SearchForm({ onSearch, isLoading }) {
                 children: isLoading ? '検索中...' : '検索する'
             }, void 0, false, {
                 fileName: "[project]/src/components/SearchModal/SearchForm.tsx",
-                lineNumber: 74,
+                lineNumber: 68,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/SearchModal/SearchForm.tsx",
-        lineNumber: 59,
+        lineNumber: 53,
         columnNumber: 5
     }, this);
 }
@@ -542,12 +537,12 @@ function SearchResults({ hasSearched }) {
                 children: "キーワードや地方を選択して検索してください"
             }, void 0, false, {
                 fileName: "[project]/src/components/SearchModal/SearchResults.tsx",
-                lineNumber: 36,
+                lineNumber: 37,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/components/SearchModal/SearchResults.tsx",
-            lineNumber: 35,
+            lineNumber: 36,
             columnNumber: 7
         }, this);
     }
@@ -560,7 +555,7 @@ function SearchResults({ hasSearched }) {
                 children: "検索機能は未実装です"
             }, void 0, false, {
                 fileName: "[project]/src/components/SearchModal/SearchResults.tsx",
-                lineNumber: 45,
+                lineNumber: 46,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -569,20 +564,20 @@ function SearchResults({ hasSearched }) {
                     "SearchForm.tsx と SearchResults.tsx を編集して",
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                         fileName: "[project]/src/components/SearchModal/SearchResults.tsx",
-                        lineNumber: 47,
+                        lineNumber: 48,
                         columnNumber: 49
                     }, this),
                     "検索機能を実装してください"
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/SearchModal/SearchResults.tsx",
-                lineNumber: 46,
+                lineNumber: 47,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/SearchModal/SearchResults.tsx",
-        lineNumber: 44,
+        lineNumber: 45,
         columnNumber: 5
     }, this);
 }
@@ -606,9 +601,11 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$i
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$ui$2f$Modal$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/ui/Modal.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$SearchModal$2f$SearchForm$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/SearchModal/SearchForm.tsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$components$2f$SearchModal$2f$SearchResults$2e$tsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/components/SearchModal/SearchResults.tsx [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2f$pokeapi$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/src/lib/api/pokeapi.ts [app-client] (ecmascript)");
 ;
 var _s = __turbopack_context__.k.signature();
 'use client';
+;
 ;
 ;
 ;
@@ -636,6 +633,7 @@ function SearchModal({ isOpen, onClose }) {
         // 1. keyword と region を使って API を呼び出す
         // 2. 結果を results 状態に保存
         // 3. エラーがあれば error 状態に保存
+        const results = (0, __TURBOPACK__imported__module__$5b$project$5d2f$src$2f$lib$2f$api$2f$pokeapi$2e$ts__$5b$app$2d$client$5d$__$28$ecmascript$29$__["searchPokemon"])(keyword, Number(region));
         // ダミーの遅延（検索処理のシミュレーション）
         await new Promise((resolve)=>setTimeout(resolve, 500));
         setIsLoading(false);
@@ -656,7 +654,7 @@ function SearchModal({ isOpen, onClose }) {
                     isLoading: isLoading
                 }, void 0, false, {
                     fileName: "[project]/src/components/SearchModal/SearchModal.tsx",
-                    lineNumber: 51,
+                    lineNumber: 52,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -665,23 +663,23 @@ function SearchModal({ isOpen, onClose }) {
                         hasSearched: hasSearched
                     }, void 0, false, {
                         fileName: "[project]/src/components/SearchModal/SearchModal.tsx",
-                        lineNumber: 54,
+                        lineNumber: 55,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/src/components/SearchModal/SearchModal.tsx",
-                    lineNumber: 53,
+                    lineNumber: 54,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/src/components/SearchModal/SearchModal.tsx",
-            lineNumber: 50,
+            lineNumber: 51,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/src/components/SearchModal/SearchModal.tsx",
-        lineNumber: 49,
+        lineNumber: 50,
         columnNumber: 5
     }, this);
 }

@@ -610,12 +610,12 @@ function SearchResults({ hasSearched }) {
                 children: "キーワードや地方を選択して検索してください"
             }, void 0, false, {
                 fileName: "[project]/src/components/SearchModal/SearchResults.tsx",
-                lineNumber: 36,
+                lineNumber: 37,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/src/components/SearchModal/SearchResults.tsx",
-            lineNumber: 35,
+            lineNumber: 36,
             columnNumber: 7
         }, this);
     }
@@ -628,7 +628,7 @@ function SearchResults({ hasSearched }) {
                 children: "検索機能は未実装です"
             }, void 0, false, {
                 fileName: "[project]/src/components/SearchModal/SearchResults.tsx",
-                lineNumber: 45,
+                lineNumber: 46,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -637,20 +637,20 @@ function SearchResults({ hasSearched }) {
                     "SearchForm.tsx と SearchResults.tsx を編集して",
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("br", {}, void 0, false, {
                         fileName: "[project]/src/components/SearchModal/SearchResults.tsx",
-                        lineNumber: 47,
+                        lineNumber: 48,
                         columnNumber: 49
                     }, this),
                     "検索機能を実装してください"
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/components/SearchModal/SearchResults.tsx",
-                lineNumber: 46,
+                lineNumber: 47,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/components/SearchModal/SearchResults.tsx",
-        lineNumber: 44,
+        lineNumber: 45,
         columnNumber: 5
     }, this);
 }

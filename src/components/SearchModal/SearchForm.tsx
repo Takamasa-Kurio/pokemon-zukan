@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { Button, Input, Select } from '@/components/ui';
 import { REGIONS } from '@/lib/constants/regions';
-import { getPokemonSpecies, searchPokemon } from '@/lib/api/pokeapi';
 
 interface SearchFormProps {
   onSearch: (keyword: string, region: string) => void;
@@ -40,7 +39,6 @@ export function SearchForm({ onSearch, isLoading }: SearchFormProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onSearch(keyword, region);
-    const results = searchPokemon(keyword, Number(region));
   };
 
   const regionOptions = [

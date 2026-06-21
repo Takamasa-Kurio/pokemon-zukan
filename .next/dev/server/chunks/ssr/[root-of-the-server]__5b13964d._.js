@@ -99,11 +99,30 @@ async function getPokemonCardDataBatch(ids) {
 }
 async function getPokemonByGeneration(generationId) {
     // TODO: 実装してください
-    throw new Error('Not implemented yet - Task 4-1');
+    const response = await fetch(`${BASE_URL}/generation/${generationId}`);
+    if (!response.ok) {
+        throw new Error(`Failed to fetch GenerationResponse: ${generationId}`);
+    }
+    return response.json();
 }
 async function searchPokemon(query, regionId) {
     // TODO: 実装してください
-    throw new Error('Not implemented yet - Task 4-2');
+    let pokemonLists = [];
+    function ja2Bit(str) {
+        return str.match(/^[\u30a0-\u30ff\u3040-\u309f\u3005-\u3006\u30e0-\u9fcf]+$/) ? true : false;
+    }
+    if (regionId) {
+        const gen = await getPokemonByGeneration(regionId);
+        pokemonLists = gen.pokemon_species;
+    } else {
+        const lists = await getPokemonList(200, 0);
+        pokemonLists = lists.results;
+    }
+    ;
+    const pokemonSpeciesLists = await Promise.all(pokemonLists.map((pokemon)=>getPokemonSpecies(pokemon.name)));
+    const searchResults = ja2Bit(query) ? pokemonSpeciesLists.filter((species)=>getJapaneseName(species).includes(query)) : pokemonSpeciesLists.filter((species)=>species.name.includes(query.toLocaleLowerCase()));
+    const searchResultIds = searchResults.map((species)=>species.id);
+    return getPokemonCardDataBatch(searchResultIds);
 }
 }),
 "[project]/src/app/pokemon/[id]/page.tsx [app-rsc] (ecmascript)", ((__turbopack_context__) => {
@@ -149,6 +168,38 @@ async function PokemonDetailPage({ params }) {
     const imageUrl = pokemon.sprites.other['official-artwork'].front_default || pokemon.sprites.front_default || '';
     // 図鑑番号をフォーマット
     const formattedNumber = `No.${String(pokemon.id).padStart(4, '0')}`;
+    const typeNamesJa = {
+        normal: 'ノーマル',
+        fighting: 'かくとう',
+        flying: 'ひこう',
+        poison: 'どく',
+        ground: 'じめん',
+        rock: 'いわ',
+        bug: 'むし',
+        ghost: 'ゴースト',
+        steel: 'はがね',
+        fire: 'ほのお',
+        water: 'みず',
+        grass: 'くさ',
+        electric: 'でんき',
+        psychic: 'エスパー',
+        ice: 'こおり',
+        dragon: 'ドラゴン',
+        dark: 'あく',
+        fairy: 'フェアリー'
+    };
+    const statusNameJa = {
+        hp: 'HP',
+        attack: '攻撃',
+        defense: '防御',
+        'special-attack': '特攻',
+        'special-defense': '特防',
+        speed: '素早さ'
+    };
+    function graphWidth(value) {
+        return Math.round(value / 200 * 100);
+    }
+    ;
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
         className: "max-w-4xl mx-auto px-4 py-8",
         children: [
@@ -168,19 +219,19 @@ async function PokemonDetailPage({ params }) {
                             d: "M15 19l-7-7 7-7"
                         }, void 0, false, {
                             fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                            lineNumber: 52,
+                            lineNumber: 86,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                        lineNumber: 51,
+                        lineNumber: 85,
                         columnNumber: 9
                     }, this),
                     "図鑑に戻る"
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                lineNumber: 47,
+                lineNumber: 81,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -194,7 +245,7 @@ async function PokemonDetailPage({ params }) {
                                 children: formattedNumber
                             }, void 0, false, {
                                 fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                lineNumber: 61,
+                                lineNumber: 95,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -202,7 +253,7 @@ async function PokemonDetailPage({ params }) {
                                 children: japaneseName
                             }, void 0, false, {
                                 fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                lineNumber: 62,
+                                lineNumber: 96,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -210,13 +261,13 @@ async function PokemonDetailPage({ params }) {
                                 children: pokemon.name
                             }, void 0, false, {
                                 fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                lineNumber: 63,
+                                lineNumber: 97,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                        lineNumber: 60,
+                        lineNumber: 94,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -231,17 +282,17 @@ async function PokemonDetailPage({ params }) {
                                 priority: true
                             }, void 0, false, {
                                 fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                lineNumber: 70,
+                                lineNumber: 104,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                            lineNumber: 68,
+                            lineNumber: 102,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                        lineNumber: 67,
+                        lineNumber: 101,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -254,36 +305,28 @@ async function PokemonDetailPage({ params }) {
                                         children: "タイプ"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                        lineNumber: 113,
+                                        lineNumber: 147,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "flex gap-2",
                                         children: pokemon.types.map((t)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 className: `px-4 py-1 rounded-full text-white text-sm font-medium type-${t.type.name}`,
-                                                children: t.type.name
+                                                children: typeNamesJa[t.type.name]
                                             }, t.type.name, false, {
                                                 fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                                lineNumber: 116,
+                                                lineNumber: 150,
                                                 columnNumber: 17
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                        lineNumber: 114,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-sm text-[var(--color-text-secondary)] mt-2",
-                                        children: "TODO: タイプ名を日本語に変換してください"
-                                    }, void 0, false, {
-                                        fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                        lineNumber: 124,
+                                        lineNumber: 148,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                lineNumber: 112,
+                                lineNumber: 146,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -293,7 +336,7 @@ async function PokemonDetailPage({ params }) {
                                         children: "基本情報"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                        lineNumber: 131,
+                                        lineNumber: 162,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -307,7 +350,7 @@ async function PokemonDetailPage({ params }) {
                                                         children: "高さ"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                                        lineNumber: 134,
+                                                        lineNumber: 165,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -318,13 +361,13 @@ async function PokemonDetailPage({ params }) {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                                        lineNumber: 135,
+                                                        lineNumber: 166,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                                lineNumber: 133,
+                                                lineNumber: 164,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -335,7 +378,7 @@ async function PokemonDetailPage({ params }) {
                                                         children: "重さ"
                                                     }, void 0, false, {
                                                         fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                                        lineNumber: 140,
+                                                        lineNumber: 171,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -346,25 +389,25 @@ async function PokemonDetailPage({ params }) {
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                                        lineNumber: 141,
+                                                        lineNumber: 172,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                                lineNumber: 139,
+                                                lineNumber: 170,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                        lineNumber: 132,
+                                        lineNumber: 163,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                lineNumber: 130,
+                                lineNumber: 161,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -374,38 +417,60 @@ async function PokemonDetailPage({ params }) {
                                         children: "ステータス"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                        lineNumber: 150,
+                                        lineNumber: 181,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "bg-gray-50 rounded-lg p-4",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "text-center text-[var(--color-text-secondary)]",
-                                                children: "TODO: ステータスをグラフ形式で表示してください"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                                lineNumber: 152,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "text-center text-sm text-[var(--color-text-secondary)] mt-2",
-                                                children: "pokemon.stats からデータを取得できます"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                                lineNumber: 155,
-                                                columnNumber: 15
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "text-center text-[var(--color-text-secondary)]",
+                                            children: pokemon.stats.map((s)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "flex items-center gap-3",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            children: statusNameJa[s.stat.name]
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/app/pokemon/[id]/page.tsx",
+                                                            lineNumber: 186,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            children: s.base_stat
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/app/pokemon/[id]/page.tsx",
+                                                            lineNumber: 187,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "bg-red-500 h-2 rounded-full",
+                                                            style: {
+                                                                width: `${graphWidth(s.base_stat)}%`
+                                                            }
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/src/app/pokemon/[id]/page.tsx",
+                                                            lineNumber: 188,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, s.stat.name, true, {
+                                                    fileName: "[project]/src/app/pokemon/[id]/page.tsx",
+                                                    lineNumber: 185,
+                                                    columnNumber: 19
+                                                }, this))
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/app/pokemon/[id]/page.tsx",
+                                            lineNumber: 183,
+                                            columnNumber: 15
+                                        }, this)
+                                    }, void 0, false, {
                                         fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                        lineNumber: 151,
+                                        lineNumber: 182,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                lineNumber: 149,
+                                lineNumber: 180,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
@@ -415,56 +480,46 @@ async function PokemonDetailPage({ params }) {
                                         children: "図鑑説明"
                                     }, void 0, false, {
                                         fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                        lineNumber: 163,
+                                        lineNumber: 197,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "bg-gray-50 rounded-lg p-4",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "text-center text-[var(--color-text-secondary)]",
-                                                children: "TODO: 日本語の図鑑説明文を表示してください"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                                lineNumber: 165,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "text-center text-sm text-[var(--color-text-secondary)] mt-2",
-                                                children: "species.flavor_text_entries から日本語のエントリーを抽出"
-                                            }, void 0, false, {
-                                                fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                                lineNumber: 168,
-                                                columnNumber: 15
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
+                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$rsc$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$rsc$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "text-center text-sm text-[var(--color-text-secondary)] mt-2",
+                                            children: species.flavor_text_entries.find((text)=>text.language.name === 'ja')?.flavor_text
+                                        }, void 0, false, {
+                                            fileName: "[project]/src/app/pokemon/[id]/page.tsx",
+                                            lineNumber: 199,
+                                            columnNumber: 15
+                                        }, this)
+                                    }, void 0, false, {
                                         fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                        lineNumber: 164,
+                                        lineNumber: 198,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                                lineNumber: 162,
+                                lineNumber: 196,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                        lineNumber: 110,
+                        lineNumber: 144,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-                lineNumber: 58,
+                lineNumber: 92,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/src/app/pokemon/[id]/page.tsx",
-        lineNumber: 45,
+        lineNumber: 79,
         columnNumber: 5
     }, this);
 }
