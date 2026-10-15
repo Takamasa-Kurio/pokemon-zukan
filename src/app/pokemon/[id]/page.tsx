@@ -41,6 +41,40 @@ export default async function PokemonDetailPage({ params }: Props) {
   // 図鑑番号をフォーマット
   const formattedNumber = `No.${String(pokemon.id).padStart(4, '0')}`;
 
+  const typeNamesJa: Record<string, string> = {
+    normal: 'ノーマル',
+    fighting: 'かくとう',
+    flying: 'ひこう',
+    poison: 'どく',
+    ground: 'じめん',
+    rock: 'いわ',
+    bug: 'むし',
+    ghost: 'ゴースト',
+    steel: 'はがね',
+    fire: 'ほのお',
+    water: 'みず',
+    grass: 'くさ',
+    electric: 'でんき',
+    psychic: 'エスパー',
+    ice: 'こおり',
+    dragon: 'ドラゴン',
+    dark: 'あく',
+    fairy: 'フェアリー'
+  };
+
+  const statusNameJa: Record<string, string> = {
+    hp: 'HP',
+    attack: '攻撃',
+    defense: '防御',
+    'special-attack': '特攻',
+    'special-defense': '特防',
+    speed: '素早さ'
+  };
+
+  function graphWidth(value: number) {
+    return Math.round((value / 200) * 100)
+  };
+
   return (
     <main className="max-w-4xl mx-auto px-4 py-8">
       {/* 戻るリンク */}
@@ -117,13 +151,10 @@ export default async function PokemonDetailPage({ params }: Props) {
                   key={t.type.name}
                   className={`px-4 py-1 rounded-full text-white text-sm font-medium type-${t.type.name}`}
                 >
-                  {t.type.name}
+                  {typeNamesJa[t.type.name]}
                 </span>
               ))}
             </div>
-            <p className="text-sm text-[var(--color-text-secondary)] mt-2">
-              TODO: タイプ名を日本語に変換してください
-            </p>
           </section>
 
           {/* 基本情報 */}
@@ -150,10 +181,13 @@ export default async function PokemonDetailPage({ params }: Props) {
             <h2 className="text-lg font-bold text-[var(--color-text)] mb-3">ステータス</h2>
             <div className="bg-gray-50 rounded-lg p-4">
               <p className="text-center text-[var(--color-text-secondary)]">
-                TODO: ステータスをグラフ形式で表示してください
-              </p>
-              <p className="text-center text-sm text-[var(--color-text-secondary)] mt-2">
-                pokemon.stats からデータを取得できます
+                {pokemon.stats.map((s) => (
+                  <div key={s.stat.name} className="flex items-center gap-3">
+                    <span>{statusNameJa[s.stat.name]}</span>
+                    <span>{s.base_stat}</span>
+                    <div className="bg-red-500 h-2 rounded-full" style={{ width: `${graphWidth(s.base_stat)}%` }} />
+                  </div>
+                ))}
               </p>
             </div>
           </section>
@@ -162,11 +196,12 @@ export default async function PokemonDetailPage({ params }: Props) {
           <section>
             <h2 className="text-lg font-bold text-[var(--color-text)] mb-3">図鑑説明</h2>
             <div className="bg-gray-50 rounded-lg p-4">
-              <p className="text-center text-[var(--color-text-secondary)]">
-                TODO: 日本語の図鑑説明文を表示してください
-              </p>
               <p className="text-center text-sm text-[var(--color-text-secondary)] mt-2">
-                species.flavor_text_entries から日本語のエントリーを抽出
+                {
+                  species.flavor_text_entries.find(
+                    (text) => text.language.name === 'ja'
+                  )?.flavor_text
+                }
               </p>
             </div>
           </section>

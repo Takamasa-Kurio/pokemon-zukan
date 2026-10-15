@@ -12,6 +12,7 @@ import {
   PokemonCardData,
   GenerationResponse,
 } from './types';
+import { REGIONS } from '@/lib/constants/regions';
 
 const BASE_URL = 'https://pokeapi.co/api/v2';
 
@@ -164,8 +165,13 @@ export async function getPokemonByGeneration(
   generationId: number
 ): Promise<GenerationResponse> {
   // TODO: 実装してください
-  throw new Error('Not implemented yet - Task 4-1');
-}
+    const response = await fetch(`${BASE_URL}/generation/${generationId}`);
+    if (!response.ok) {
+      throw new Error(`Failed to fetch GenerationResponse: ${generationId}`);
+    }
+    return response.json();
+  }
+
 
 /**
  * TODO: Task 4-2 - Pokemon名で検索
@@ -173,6 +179,7 @@ export async function getPokemonByGeneration(
  * @param query - 検索キーワード（日本語または英語）
  * @param regionId - 地方ID（オプション）
  * @returns マッチしたPokemonのカードデータ
+ *
  *
  * 実装の考え方:
  *
@@ -191,10 +198,33 @@ export async function getPokemonByGeneration(
  * - 大文字小文字を無視: query.toLowerCase()
  * - 日本語名検索には getPokemonSpecies() が必要
  */
+
 export async function searchPokemon(
   query: string,
   regionId?: number
 ): Promise<PokemonCardData[]> {
   // TODO: 実装してください
-  throw new Error('Not implemented yet - Task 4-2');
+
+  let pokemonLists = [];
+
+  function ja2Bit (str:string) {
+    return ( str.match(/^[\u30a0-\u30ff\u3040-\u309f\u3005-\u3006\u30e0-\u9fcf]+$/) )? true : false
+  }
+
+  if (regionId) {
+    const gen = await getPokemonByGeneration(regionId);
+    pokemonLists = gen.pokemon_species;
+  } else {
+    const lists = await getPokemonList(200, 0);
+    pokemonLists = lists.results;
+  };
+
+  const pokemonSpeciesLists = await Promise.all(pokemonLists.map((pokemon) => getPokemonSpecies(pokemon.name)));
+
+  const searchResults = ja2Bit(query)
+    ? pokemonSpeciesLists.filter((species) => getJapaneseName(species).includes(query))
+    : pokemonSpeciesLists.filter((species) => species.name.includes(query.toLocaleLowerCase()));
+
+  const searchResultIds = searchResults.map((species) => species.id);
+  return getPokemonCardDataBatch(searchResultIds);
 }
